@@ -1,6 +1,6 @@
 #include <iostream>
-#include "zadanie1.h"
-#include "zadanie2.h"
+#include "zadanie1/zadanie1.h"
+#include "zadanie2/zadanie2.h"
 
 using namespace std;
 
