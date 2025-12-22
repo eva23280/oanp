@@ -1,0 +1,1 @@
+add_library(zadanie2 SHARED zadanie2.cpp)

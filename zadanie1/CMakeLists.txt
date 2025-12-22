@@ -1,0 +1,1 @@
+add_library(zadanie1 STATIC zadanie1.cpp)
