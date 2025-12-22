@@ -1,31 +1,37 @@
 #include <iostream>
 using namespace std;
 
-void zapustitZadanie5() {
+void zapustit_zadanie5() {
     int n, k;
-    cout << "\nZADANIE 5\n";
+    cout << "Vvedite n i k: ";
     cin >> n >> k;
 
     int** massiv = new int*[n];
     for (int i = 0; i < n; i++)
         massiv[i] = new int[k];
 
-    int summa = 0, schet = 0;
-
     for (int i = 0; i < n; i++)
-        for (int j = 0; j < k; j++) {
+        for (int j = 0; j < k; j++)
             cin >> massiv[i][j];
-            if (j % 2 == 0 && massiv[i][j] % 2 != 0) {
-                summa += massiv[i][j];
-                schet++;
-            }
-        }
 
-    if (schet > 0)
-        cout << "Srednee = " << (double)summa / schet << endl;
+    int* massiv2 = new int[n * k];
+    int kol = 0;
+    int summa = 0;
+
+    for (int j = 0; j < k; j += 2)
+        for (int i = 0; i < n; i++)
+            if (massiv[i][j] % 2 != 0) {
+                massiv2[kol] = massiv[i][j];
+                summa += massiv2[kol];
+                kol++;
+            }
+
+    if (kol > 0)
+        cout << "Srednee: " << (double)summa / kol << endl;
     else
         cout << "Net elementov\n";
 
+    delete[] massiv2;
     for (int i = 0; i < n; i++)
         delete[] massiv[i];
     delete[] massiv;
