@@ -1,28 +1,58 @@
-#include "zadanie1.h"
 #include <iostream>
 #include <cmath>
+#include "zadanie1.h"
 
 using namespace std;
 
-void zapustitZadanie1() {
-    int n = 10;
+void zapustit_zadanie1() {
+    const int n = 10;
     double* massivX = new double[n];
     double* massivY = new double[n];
-    double proizvedenie = 1;
+    double proizvedenie;
+    char povtor;
 
-    cout << "\nZADANIE 1\n";
+    do {
+        proizvedenie = 1;
 
-    for (int i = 0; i < n; i++) {
-        cout << "X[" << i << "] = ";
-        cin >> massivX[i];
-    }
+        cout << "\nZADANIE 1\n";
+        cout << "Vychislenie proizvedeniya massivov X i Y\n";
+        cout << "Vypolnil: Student\n";
 
-    for (int i = 0; i < n; i++) {
-        massivY[i] = 0.1 * tan(0.1 * (i + 1));
-        proizvedenie *= massivX[i] * massivY[i];
-    }
+        // Ввод массива X
+        cout << "Vvedite 10 elementov massiva X:\n";
+        for (int i = 0; i < n; i++) {
+            cin >> massivX[i];
 
-    cout << "Proizvedenie = " << proizvedenie << endl;
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Oshibka vvoda! Vvedite zanovo\n";
+                i--;
+            }
+        }
+
+        // Вычисление массива Y
+        for (int i = 0; i < n; i++) {
+            massivY[i] = 0.1 * tan(0.1 * (i + 1));
+        }
+
+        // Произведение X и Y
+        for (int i = 0; i < n; i++) {
+            proizvedenie *= massivX[i] * massivY[i];
+        }
+
+        // Вывод массива Y
+        cout << "Massiv Y:\n";
+        for (int i = 0; i < n; i++) {
+            cout << massivY[i] << " ";
+        }
+
+        cout << "\nProizvedenie = " << proizvedenie << endl;
+
+        cout << "Povtorit? (y/n): ";
+        cin >> povtor;
+
+    } while (povtor == 'y');
 
     delete[] massivX;
     delete[] massivY;

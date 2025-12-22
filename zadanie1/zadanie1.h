@@ -1,6 +1,6 @@
 #ifndef ZADANIE1_H
 #define ZADANIE1_H
 
-void zapustitZadanie1();
+void zapustit_zadanie1();
 
 #endif
