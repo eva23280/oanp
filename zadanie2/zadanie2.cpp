@@ -4,19 +4,12 @@
 
 using namespace std;
 
-// Рекурсивная функция
-double summa_rekursiya(double* massiv, int left, int right) {
-    // если один элемент
-    if (left == right) {
-        return sin(massiv[left]) * cos(massiv[left]);
-    }
+double summa_rekursiya(double* B, int l, int r) {
+    if (l == r)
+        return sin(B[l]) * cos(B[l]);
 
-    int mid = (left + right) / 2;
-
-    double summa_left = summa_rekursiya(massiv, left, mid);
-    double summa_right = summa_rekursiya(massiv, mid + 1, right);
-
-    return summa_left + summa_right;
+    int m = (l + r) / 2;
+    return summa_rekursiya(B, l, m) + summa_rekursiya(B, m + 1, r);
 }
 
 void zapustit_zadanie2() {
@@ -25,8 +18,7 @@ void zapustit_zadanie2() {
 
     do {
         cout << "\nZADANIE 2\n";
-        cout << "Summa sin(Bi) * cos(Bi) s rekursiey\n";
-        cout << "Vypolnil: Student\n";
+        cout << "Rekursivnaya summa sin(Bi)*cos(Bi)\n";
 
         cout << "Vvedite N: ";
         cin >> n;
@@ -34,29 +26,24 @@ void zapustit_zadanie2() {
         if (cin.fail() || n <= 0) {
             cin.clear();
             cin.ignore(1000, '\n');
-            cout << "Oshibka vvoda!\n";
             continue;
         }
 
-        double* massivB = new double[n];
+        double* B = new double[n];
 
-        cout << "Vvedite elementi massiva B:\n";
+        cout << "Vvedite elementi B:\n";
         for (int i = 0; i < n; i++) {
-            cin >> massivB[i];
-
+            cin >> B[i];
             if (cin.fail()) {
                 cin.clear();
                 cin.ignore(1000, '\n');
-                cout << "Oshibka vvoda! Vvedite zanovo\n";
                 i--;
             }
         }
 
-        double rezultat = summa_rekursiya(massivB, 0, n - 1);
+        cout << "Rezultat = " << summa_rekursiya(B, 0, n - 1) << endl;
 
-        cout << "Rezultat = " << rezultat << endl;
-
-        delete[] massivB;
+        delete[] B;
 
         cout << "Povtorit? (y/n): ";
         cin >> povtor;

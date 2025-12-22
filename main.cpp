@@ -1,9 +1,10 @@
 #include <iostream>
-#include "zadanie1"
-#include "zadanie2"
+#include "zadanie1.h"
+#include "zadanie2.h"
 
 using namespace std;
 
+// объявления функций
 void zapustit_zadanie3();
 void zapustit_zadanie4();
 void zapustit_zadanie5();
@@ -13,8 +14,8 @@ int main() {
 
     do {
         cout << "\nMENU\n";
-        cout << "1 - Zadanie 1\n";
-        cout << "2 - Zadanie 2\n";
+        cout << "1 - Zadanie 1 (static lib)\n";
+        cout << "2 - Zadanie 2 (dll)\n";
         cout << "3 - Zadanie 3\n";
         cout << "4 - Zadanie 4\n";
         cout << "5 - Zadanie 5\n";
