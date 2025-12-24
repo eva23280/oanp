@@ -1,0 +1,1 @@
+add_library(task1_lib STATIC task1.cpp)

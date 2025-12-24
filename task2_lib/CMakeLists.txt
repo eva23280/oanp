@@ -1,0 +1,1 @@
+add_library(task2_lib SHARED task2.cpp)
