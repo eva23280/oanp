@@ -1,11 +1,10 @@
 #include <iostream>
 #include <cmath>
-#include "task1.h"
-#include "task2.h"
+#include "task1_lib/task1.h"
+#include "task2_lib/task2.h"
 
 using namespace std;
 
-/* ---------- ЗАДАНИЕ 1 ---------- */
 void task1() {
     int n = 10;
     double* x = new double[n];
@@ -28,7 +27,6 @@ void task1() {
     delete[] y;
 }
 
-/* ---------- ЗАДАНИЕ 2 ---------- */
 void task2() {
     int n;
     cout << "Введите N: ";
@@ -44,7 +42,6 @@ void task2() {
     delete[] b;
 }
 
-/* ---------- ЗАДАНИЕ 3 ---------- */
 void task3() {
     int n, k;
     cout << "Введите n и k: ";
@@ -84,7 +81,6 @@ void task3() {
     delete[] a;
 }
 
-/* ---------- ЗАДАНИЕ 4 ---------- */
 void task4() {
     int n, k;
     cout << "Введите n и k: ";
@@ -122,7 +118,6 @@ void task4() {
     delete[] a;
 }
 
-/* ---------- ЗАДАНИЕ 5 ---------- */
 void task5() {
     int n, k;
     cout << "Введите n и k: ";
@@ -160,11 +155,10 @@ void task5() {
     delete[] a;
 }
 
-/* ---------- МЕНЮ ---------- */
 int main() {
     int choice;
     do {
-        cout << "\n--- МЕНЮ ---\n";
+        cout << "МЕНЮ\n";
         cout << "1. Задание 1\n";
         cout << "2. Задание 2\n";
         cout << "3. Задание 3\n";
